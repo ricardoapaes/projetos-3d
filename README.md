@@ -7,7 +7,7 @@ Coleção de modelos 3D paramétricos desenvolvidos em [OpenSCAD](https://opensc
 ```text
 .
 ├── Carro/
-│   ├── Extetenso-Copo-Polo.scad
+│   ├── Extensor-Copo-Polo.scad
 │   ├── Lixeira-Polo.scad
 │   └── Suporte-Tablet/
 │       ├── socket-suporte-tablet.scad
@@ -28,7 +28,7 @@ Coleção de modelos 3D paramétricos desenvolvidos em [OpenSCAD](https://opensc
 
 ### Carro (`Carro/`)
 
-- **[Extetenso-Copo-Polo.scad](Carro/Extetenso-Copo-Polo.scad)**: Extensor/adaptador de porta-copos com base octogonal para console automotivo (VW Polo). Possui perfis pré-definidos (`grande`, `pequeno`, `custom`) e os modos `suporte`, `teste_encaixe` e `anel_redutor`.
+- **[Extensor-Copo-Polo.scad](Carro/Extensor-Copo-Polo.scad)**: Extensor/adaptador de porta-copos com base octogonal para console automotivo (VW Polo). Possui perfis pré-definidos (`grande`, `pequeno`, `custom`) e os modos `suporte`, `teste_encaixe` e `anel_redutor`.
 - **[Lixeira-Polo.scad](Carro/Lixeira-Polo.scad)**: Lixeira automotiva com gancho de encaixe para o console, aro trava-sacola e tampa articulada por eixo de filamento 1,75 mm, projetada para impressão sem suportes. Permite alternar `modo` entre visualização (`montado`) e peças individuais (`teste_perfil`, `teste_gancho`, `corpo`, `gancho`, `aro`, `tampa`).
 - **[Suporte-Tablet/socket-suporte-tablet.scad](Carro/Suporte-Tablet/socket-suporte-tablet.scad)**: Berço para tablet com capa equipado com molas flexíveis integradas (recomendado em PETG). Inclui os modos `berco` e `teste_encaixe`.
 - **[Suporte-Tablet/suporte-tablet-banco.scad](Carro/Suporte-Tablet/suporte-tablet-banco.scad)**: Base curvada com rasgos para cinta de fixação no banco do carro e encaixe traseiro selecionável (`gopro` ou `esfera_17mm`).
