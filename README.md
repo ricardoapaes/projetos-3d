@@ -12,6 +12,7 @@ Coleção de modelos 3D paramétricos desenvolvidos em [OpenSCAD](https://opensc
 │   ├── Lixeira-Polo.scad
 │   └── Suporte-Tablet/
 │       ├── socket-suporte-tablet.scad
+│       ├── suporte-smarthphone-banco.scad
 │       └── suporte-tablet-banco.scad
 ├── Casa/
 │   └── Frase-Parede.scad
@@ -45,6 +46,7 @@ Coleção de modelos 3D paramétricos desenvolvidos em [OpenSCAD](https://opensc
 - **[Extensor-Copo-Polo.scad](Carro/Extensor-Copo-Polo.scad)**: Extensor/adaptador de porta-copos com base octogonal para console automotivo (VW Polo). Possui perfis pré-definidos (`grande`, `pequeno`, `custom`), modos `suporte`, `teste_encaixe` e `anel_redutor`, além de arte em relevo curvada utilizando [Desenho-Suporte-Copo.svg](Carro/Desenho-Suporte-Copo.svg) (`usar_arte_svg`).
 - **[Lixeira-Polo.scad](Carro/Lixeira-Polo.scad)**: Lixeira automotiva com gancho de encaixe para o console, aro trava-sacola e tampa articulada por eixo de filamento 1,75 mm, projetada para impressão sem suportes. Permite alternar `modo` entre visualização (`montado`) e peças individuais (`teste_perfil`, `teste_gancho`, `corpo`, `gancho`, `aro`, `tampa`).
 - **[Suporte-Tablet/socket-suporte-tablet.scad](Carro/Suporte-Tablet/socket-suporte-tablet.scad)**: Berço para tablet com capa equipado com molas flexíveis integradas (recomendado em PETG). Inclui os modos `berco` e `teste_encaixe`.
+- **[Suporte-Tablet/suporte-smarthphone-banco.scad](Carro/Suporte-Tablet/suporte-smarthphone-banco.scad)**: Berço para smartphone com capa (calibrado por padrão para Galaxy A15) com molas flexíveis integradas (PETG), canal opcional para botões laterais (`canal_botoes`) e encaixe GoPro de 3 abas compatível com `suporte-tablet-banco.scad`. Inclui os modos `berco` e `teste_encaixe`.
 - **[Suporte-Tablet/suporte-tablet-banco.scad](Carro/Suporte-Tablet/suporte-tablet-banco.scad)**: Base curvada com rasgos para cinta de fixação no banco do carro e encaixe traseiro selecionável (`gopro` ou `esfera_17mm`).
 
 ### Casa (`Casa/`)
