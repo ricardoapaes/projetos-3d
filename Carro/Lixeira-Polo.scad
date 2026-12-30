@@ -5,32 +5,34 @@
 
 // Escolha o que renderizar:
 // "montado"      -> Visualização completa montada
-// "teste_gancho" -> Fatia fina (6mm) do gancho para conferir a borda de 17mm
+// "teste_perfil" -> Gabarito lateral completo (5mm) com gancho + corpo
+// "teste_gancho" -> Fatia fina (6mm) apenas do gancho
 // "corpo"        -> Corpo principal longo (2 estágios)
 // "gancho"       -> Gancho de encaixe (IMPRIMIR 2 UNIDADES)
 // "aro"          -> Aro superior trava-sacola com dobradiça
 // "tampa"        -> Tampa articulada que abre para cima
-modo = "teste_perfil";
+modo = "gancho";
 
 $fn = 64;
 
 // --- 1. MEDIDAS DO CONSOLE ---
-espessura_topo_borda = 1.3;  // Largura da crista arredondada no topo da borda
-profundidade_gancho = 55.0;  // Quanto o gancho desce por dentro do porta-objetos
-angulo_traseira     = 25.0;  // Inclinação da rampa superior do console
-angulo_degrau_tras  = 8.0;   // Leve inclinação da parte inferior (abaixo do degrau)
-espessura_gancho    = 4.2;   // Espessura estrutural do gancho
+espessura_topo_borda  = 6.0;  // Compensa a borda de 1,3 cm + cantos arredondados
+profundidade_gancho   = 50.0;  // Mais curta para evitar o fundo estreito do porta-objetos
+angulo_traseira       = 25.0;  // Inclinação da rampa superior do console
+comp_rampa_console    = 110.0; // Medida de 10 cm seguindo o ângulo até o degrau
+angulo_degrau_tras    = 6.0;   // Acompanha a inclinação do pedestal abaixo do degrau
+angulo_parede_interna = 9.0;   // Acompanha o leve afunilamento interno do compartimento
+espessura_gancho      = 4.2;   // Espessura estrutural do gancho
 
-// --- 2. DIMENSÕES DA LIXEIRA (Estilo da simulação aprovada) ---
+// --- 2. DIMENSÕES DA LIXEIRA ---
 largura_lixeira   = 145.0; // Largura externa
 profundidade_topo = 135.0; // Profundidade maior no topo (boca espaçosa)
 profundidade_base = 55.0;  // Base mais estreita para liberar espaço dos pés
-altura_lixeira    = 165.0; // Altura total (fica ~1,5cm acima do carpete)
-altura_degrau     = 55.0;  // Altura da seção inferior (onde a frente afunila)
-parede            = 2.6;   // Garante ~2.4mm reais nas paredes inclinadas
+altura_lixeira    = 150.0; // Tira a base de perto do carpete (degrau ajusta sozinho)
+parede            = 2.6;   // Garante ~2,4 mm reais nas paredes inclinadas
 
-// --- 3. POSIÇÃO DOS GANCHOS (cabem dentro dos 100mm internos) ---
-pos_x_gancho   = 32.0;  // Distância do centro (largura total externa = 80mm)
+// --- 3. POSIÇÃO DOS GANCHOS (cabem dentro dos 100 mm internos) ---
+pos_x_gancho   = 32.0;  // Distância do centro (largura total externa = 80 mm)
 largura_gancho = 16.0;
 
 // --- 4. FOLGAS DE IMPRESSÃO (PETG) ---
@@ -40,10 +42,9 @@ folga_dobr    = 0.50;   // Folga lateral da dobradiça
 diam_pino     = 2.20;   // Furo para eixo de filamento 1.75mm
 
 // --- PARÂMETROS INTERNOS E GEOMETRIA DOS 3 NÍVEIS ---
-altura_aro       = 16.0;
-z_colar          = altura_lixeira - altura_aro; // Z=149mm (início do colarinho reto)
-z_degrau         = altura_degrau;               // Z=55mm  (quinas do degrau)
-offset_bolsao    = 2.2; // Recuo para o gancho reto de 25° livrar o aro removível
+altura_aro = 16.0;
+z_colar    = altura_lixeira - altura_aro;
+z_degrau   = (altura_lixeira + 4.0) - comp_rampa_console * cos(angulo_traseira);
 
 // Posição Y da parede traseira em cada nível (Y=0 no topo; +Y vai para trás)
 y_tras_2 = 0.0;
@@ -51,13 +52,14 @@ y_tras_1 = (z_colar - z_degrau) * tan(angulo_traseira);
 y_tras_0 = y_tras_1 + z_degrau * tan(angulo_degrau_tras);
 
 // Profundidade (frente-trás) em cada nível
-prof_2 = profundidade_topo;           // Topo largo (135mm)
-prof_1 = profundidade_topo - y_tras_1; // Parede frontal desce reta até o degrau (~91mm)
-prof_0 = profundidade_base;           // Base afunilada (55mm)
+prof_2 = profundidade_topo;
+prof_1 = profundidade_topo - y_tras_1;
+prof_0 = profundidade_base;
 
 // Parâmetros do bolsão e dobradiça
 bolsao_comp      = 40.0;
 bolsao_z_ini     = -6.0;
+offset_bolsao    = 3.5; // Dá ~2,5 mm de folga para o aro + sacolinha não rasparem
 bolsao_folga_esp = espessura_gancho + folga_encaixe * 2;
 bolsao_prof      = offset_bolsao + bolsao_folga_esp + 2.4;
 larg_orelha_dobr = 8.0;
@@ -81,6 +83,18 @@ if (modo == "montado") {
             translate([s * pos_x_gancho, 0, 0])
                 gancho_montado();
 }
+else if (modo == "teste_perfil") {
+    // Gabarito lateral completo (gancho + corpo) com 5mm de espessura
+    linear_extrude(5.0)
+        offset(r = -0.5) offset(r = 0.5)
+            projection(cut = true)
+                rotate([0, -90, 0])
+                    translate([-pos_x_gancho, 0, 0]) {
+                        corpo();
+                        translate([pos_x_gancho, 0, 0])
+                            gancho_montado();
+                    }
+}
 else if (modo == "teste_gancho") {
     linear_extrude(6.0)
         perfil_2d_gancho();
@@ -97,18 +111,6 @@ else if (modo == "aro") {
 }
 else if (modo == "tampa") {
     tampa();
-}
-else if (modo == "teste_perfil") {
-    // Gabarito lateral completo (gancho + corpo) com 5mm de espessura
-    linear_extrude(5.0)
-        offset(r = -0.5) offset(r = 0.5) // Funde a folga de 0.35mm do bolsão para ficar peça única
-            projection(cut = true)
-                rotate([0, -90, 0])
-                    translate([-pos_x_gancho, 0, 0]) {
-                        corpo();
-                        translate([pos_x_gancho, 0, 0])
-                            gancho_montado();
-                    }
 }
 
 // =========================================================
@@ -140,13 +142,13 @@ module fatia_corpo(z, y_off, d, folga_interna = 0) {
 module corpo() {
     difference() {
         union() {
-            // Estágio 1: Base até o degrau (frente afunila para dar espaço aos pés)
+            // Estágio 1: Base até o degrau
             hull() {
                 fatia_corpo(0, y_tras_0, prof_0);
                 fatia_corpo(z_degrau, y_tras_1, prof_1);
             }
 
-            // Estágio 2: Degrau até o colarinho (traseira nos 25°, frente reta)
+            // Estágio 2: Degrau até o colarinho (rampa de 25°)
             hull() {
                 fatia_corpo(z_degrau, y_tras_1, prof_1);
                 fatia_corpo(z_colar - 0.2, y_tras_2, prof_2);
@@ -164,21 +166,22 @@ module corpo() {
                         alojamento_bolsao();
             }
 
-            // Dois batentes de apoio próximos ao degrau para manter o alinhamento paralelo
+            // Dois batentes de apoio posicionados acima da quina do degrau
             comp_rampa = (z_colar - z_degrau) / cos(angulo_traseira);
+            z_batente  = -comp_rampa + bolsao_prof + 4.0;
             for (s = [-1, 1]) {
                 translate([s * pos_x_gancho, 0, z_colar])
                     rotate([angulo_traseira, 0, 0])
-                        translate([-largura_gancho/2, -bolsao_prof, -comp_rampa + 8.0])
+                        translate([-largura_gancho/2, -bolsao_prof, z_batente])
                             hull() {
-                                cube([largura_gancho, bolsao_prof + 2.0, 12.0]);
-                                translate([0, bolsao_prof, -6.0])
-                                    cube([largura_gancho, 2.0, 6.0]);
+                                cube([largura_gancho, bolsao_prof + 2.0, 8.0]);
+                                translate([0, bolsao_prof, -bolsao_prof])
+                                    cube([largura_gancho, 2.0, bolsao_prof]);
                             }
             }
         }
 
-        // Cavidade interna - Estágio 1 (começa em Z = parede)
+        // Cavidade interna - Estágio 1
         fator_b = parede / z_degrau;
         y_int_0 = y_tras_0 + (y_tras_1 - y_tras_0) * fator_b;
         p_int_0 = prof_0 + (prof_1 - prof_0) * fator_b;
@@ -227,7 +230,7 @@ module rasgo_bolsao() {
 }
 
 // =========================================================
-// PEÇA 2: GANCHO DE ENCAIXE
+// PEÇA 2: GANCHO DE ENCAIXE (RETO NOS 25°)
 // =========================================================
 module gancho_montado() {
     translate([-largura_gancho/2, 0, 0])
@@ -244,7 +247,6 @@ module perfil_2d_gancho() {
     y_l_centro = -offset_bolsao - bolsao_folga_esp / 2;
     z_l_fundo  = bolsao_z_ini - bolsao_comp + 3.5;
 
-    // Topo do gancho alinhado com o topo da lixeira
     z_topo   = altura_lixeira + 4.0 + r;
     z_l_topo = (z_topo - z_colar - y_l_centro * sin(a)) / cos(a);
 
@@ -257,27 +259,27 @@ module perfil_2d_gancho() {
         z_topo
     ];
 
-    // Quina interna no topo (acompanha a crista fina do console)
     z_l_canto   = (z_topo - r - z_colar - (y_l_centro - r) * sin(a)) / cos(a);
     y_canto_ext = (y_l_centro - r) * cos(a) - z_l_canto * sin(a);
     y_interno   = y_canto_ext - espessura_topo_borda - r;
     z_ponta     = (z_topo - r) - profundidade_gancho;
+    y_ponta     = y_interno - profundidade_gancho * tan(angulo_parede_interna);
 
     union() {
-        // 1) Perna traseira 100% reta a 25° (do bolsão direto até o topo)
+        // Perna traseira reta a 25°
         hull() {
             translate(p_fundo) circle(r = r);
             translate(p_topo_ext) circle(r = r);
         }
-        // 2) Ponte curta sobre a crista do console
+        // Ponte sobre a borda
         hull() {
             translate(p_topo_ext) circle(r = r);
             translate([y_interno, z_topo]) circle(r = r);
         }
-        // 3) Perna interna reta dentro do porta-objetos
+        // Perna interna acompanhando o funil do porta-objetos
         hull() {
             translate([y_interno, z_topo]) circle(r = r);
-            translate([y_interno, z_ponta]) circle(r = r);
+            translate([y_ponta, z_ponta]) circle(r = r);
         }
     }
 }
